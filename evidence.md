@@ -339,7 +339,7 @@ The implementation and verification notebooks are:
 - 01_bronze.py — Yahoo Finance ingestion and batch ID
 - 02_silver.py — validation, quarantine and synthetic tests
 - 03_gold.py — monthly aggregation, crossovers and tests
-- 04_verify_replay.py — published table verification and replay
+- 04_verify_replay.ipynb — published table verification and replay
 - fetch_yahoo.py — Yahoo Finance ingestion dependency
 
 The Databricks Job definition specifies task dependencies

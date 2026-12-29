@@ -15,7 +15,7 @@ for name, default in {
     "catalog": active_catalog,
     "schema": active_schema,
     "prefix": "stock_lab",
-    "batch_id": "03a1a84fbbb95364c0f7d282c643d8de0899e4390dd0ffec5cd04fe9cc964444",
+    "batch_id": "",
 }.items():
     dbutils.widgets.text(name, default)
 dbutils.widgets.dropdown("inject_bad_bar", "yes", ["yes", "no"])

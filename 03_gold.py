@@ -208,11 +208,6 @@ display(
 
 # COMMAND ----------
 
-# MAGIC %sql
-# MAGIC SHOW TABLES IN workspace.spark_homework;
-
-# COMMAND ----------
-
 from datetime import date, timedelta
 
 # Generate 203 weekday observations

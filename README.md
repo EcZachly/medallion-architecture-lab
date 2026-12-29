@@ -1,5 +1,55 @@
 # Yahoo Finance stock bars with Spark and Delta Lake
 
+# Spark Homework 1 – Yahoo Finance Data Quality
+
+## Job deployment
+
+The `job.json` file contains the Databricks job definition.
+
+Before deploying the job:
+
+1. Clone the repository into a Databricks Git folder.
+2. Select the `homework/spark-01` branch.
+3. Replace `<REPO_WORKSPACE_PATH>` in `job.json`
+   with the actual workspace path of the cloned repository.
+4. Configure the catalog, schema and a fresh table prefix.
+5. Create and run the Databricks job.
+
+The job automatically executes Bronze, Silver and Gold
+in sequence and passes the Bronze batch ID to Silver.
+
+## Setup and execution
+
+1. Clone this repository into a Databricks Git folder.
+2. Select the `homework/spark-01` branch.
+3. Create a writable Unity Catalog schema.
+4. Configure the Databricks job using `job.json`.
+5. Update the notebook paths to match your workspace.
+6. Configure the job parameters:
+   - catalog: workspace
+   - schema: spark_homework
+   - prefix: stock_lab_final (use a fresh prefix)
+7. Run the job.
+
+The pipeline executes Bronze, Silver and Gold sequentially.
+The Bronze batch ID is passed automatically to Silver
+using Databricks task values.
+
+## Verification
+
+Run `04_verify_replay.ipynb` after the successful job run.
+Update its catalog, schema and prefix if necessary.
+
+The verification notebook replays Silver and Gold without
+fetching Yahoo Finance data again and checks idempotency.
+
+## Documentation
+
+- `evidence.md`: execution results and validation evidence
+- `lake-flow.md`: pipeline architecture
+- `job.json`: Databricks job configuration
+
+
 ## What is medallion architecture?
 
 Medallion architecture organizes data into three layers. Each layer has a different job: keep a copy of what arrived, make the data reliable, then shape it for a specific use. In this lab, each layer writes to managed Delta tables in Databricks.
